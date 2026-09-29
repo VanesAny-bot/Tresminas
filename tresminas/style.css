@@ -1,0 +1,4749 @@
+/* =========================================================
+   ÍNDICE RÁPIDO
+
+   01. RESET / VARIÁVEIS
+   02. HEADER / NAVEGAÇÃO
+   03. HERO
+   04. SEÇÕES / TABS / CARROSSEL / MOSTRAR MAIS
+   05. DESCOBRIR — O LUGAR / HISTÓRIA / PATRIMÓNIO
+   06. ARQUEOLOGIA — EXPLORAÇÃO / HIDRÁULICA / PROCESSAMENTO
+   07. NATUREZA — PAISAGEM / FLORA / FAUNA
+   08. EXPLORAR / PERCURSOS / INFORMAÇÃO LATERAL / LEAFLET
+   09. PLANEAR
+   10. RESPONSIVO GLOBAL — DESKTOP / TABLET / MOBILE
+   11. FOOTER
+   12. AJUSTES DESKTOP — PLANEAR / STICKY
+
+   Nota:
+   A ordem das regras foi preservada para manter exatamente
+   a mesma cascata, aparência e comportamento do projeto.
+========================================================= */
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+    background-color: var(--bg);
+    background-image:
+        /* VARIAÇÃO TONAL SUPERIOR */
+        radial-gradient(
+            circle at 18% 22%,
+            rgba(115, 92, 62, 0.045),
+            transparent 38%
+        ),
+        /* VARIAÇÃO TONAL INFERIOR */
+        radial-gradient(
+            circle at 82% 72%,
+            rgba(100, 82, 58, 0.035),
+            transparent 42%
+        ),
+        /* GRÃO MUITO SUAVE */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.055'/%3E%3C/svg%3E");
+    background-repeat:
+        no-repeat,
+        no-repeat,
+        repeat;
+    background-size:
+        100% 100%,
+        100% 100%,
+        180px 180px;
+    background-attachment:
+        fixed,
+        fixed,
+        fixed;
+    color: var(--text);
+}
+
+
+/* =========================================================
+   FUNDO — TOPOGRAFIA
+========================================================= */
+
+.topografia-bg {
+    position: fixed;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("./images/topografia.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% auto;
+
+    opacity: 0.15;
+
+    transform: rotate(-5deg) scale(1.04);
+    transform-origin: center;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* =========================================================
+   VARIÁVEIS
+========================================================= */
+
+:root {
+    /* =====================================================
+       FUNDOS
+    ====================================================== */
+
+    --bg: #F7F5F1;;
+    --surface: #ffffff;
+
+    --ui: #e4dccf;
+    --ui-active: #d7cfc1;
+
+
+    /* =====================================================
+       LINHAS E BORDAS
+    ====================================================== */
+
+    --line: #8b7b69;
+    --line-soft: rgba(139, 123, 105, 0.35);
+    --line-dark: var(--text-accent);
+
+
+    /* =====================================================
+       TEXTO
+    ====================================================== */
+
+    --text: #222222;
+    --text-soft: #555555;
+    --text-accent: #4b4537;
+
+
+    /* =====================================================
+       NATUREZA
+    ====================================================== */
+
+    --nature: #5E7A4F;
+    --nature-olive: #8B8F6A;
+    --nature-olive-soft: #E3E4D8;
+
+
+    /* =====================================================
+       LAYOUT
+    ====================================================== */
+
+    --max-width: 1200px;
+    --header-height: 88px;
+
+
+    /* =====================================================
+       SOMBRAS
+    ====================================================== */
+
+    --shadow-rgb: 65, 52, 35;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--header-height);
+    background: var(--bg);
+    border-bottom: 0;
+}
+
+/* =========================================================
+   SOMBRA INFERIOR DO HEADER
+   DESVANECE NAS EXTREMIDADES
+========================================================= */
+
+.header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    pointer-events: none;
+    box-shadow:
+        0 6px 16px rgba(var(--shadow-rgb), 0.38);
+    -webkit-mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            #000 10%,
+            #000 90%,
+            transparent 100%
+        );
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            #000 10%,
+            #000 90%,
+            transparent 100%
+        );
+}
+
+.header-inner {
+    width: min(var(--max-width), 90%);
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.logo {
+    align-self: center;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   NAVEGAÇÃO
+========================================================= */
+
+.nav {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================================
+   TÍTULOS INTERNOS DE CONTENIDO — H3
+========================================================= */
+
+.content-title {
+    margin: 0 0 14px;
+    max-width: 540px;
+
+    align-self: center;
+    text-align: center;
+
+    color: var(--text);
+
+    font-size: clamp(
+        1.25rem,
+        1.8vw,
+        1.95rem
+    );
+
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+}
+
+/* =========================================================
+   DESKTOP — NAV PRINCIPAL / NOVO BRANDING
+========================================================= */
+
+@media (min-width: 901px) {
+    .nav {
+        gap: 4px;
+    }
+    .nav-link {
+        min-width: 100px;
+        height: 38px;
+        padding: 0 14px;
+        background: var(--ui);
+        color: var(--text-accent);
+        border-radius: 9px 9px 0 0;
+        font-size: 0.78rem;
+        font-weight: 545;
+        box-shadow:
+            0 -2px 5px rgba(var(--shadow-rgb), 0.08),
+            2px 0 4px rgba(var(--shadow-rgb), 0.05),
+            -2px 0 4px rgba(var(--shadow-rgb), 0.05);
+        transition:
+            height 0.2s ease,
+            transform 0.2s ease,
+            background 0.2s ease,
+            color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+    .nav-link:not(.ativo):hover {
+        background: var(--ui-active);
+        color: var(--text-accent);
+        transform: translateY(-4px);
+        box-shadow:
+            0 -4px 8px rgba(var(--shadow-rgb), 0.12),
+            3px 0 6px rgba(var(--shadow-rgb), 0.07),
+            -3px 0 6px rgba(var(--shadow-rgb), 0.07);
+    }
+    .nav-link.ativo {
+        position: relative;
+        z-index: 2;
+        height: 42px;
+        background: var(--ui-active);
+        color: var(--text-accent);
+        font-weight: 700;
+        transform: none;
+        box-shadow:
+            0 -5px 12px rgba(var(--shadow-rgb), 0.18),
+            4px 0 8px rgba(var(--shadow-rgb), 0.09),
+            -4px 0 8px rgba(var(--shadow-rgb), 0.09);
+    }
+}
+
+/* =========================================================
+   MENU MOBILE
+========================================================= */
+
+.menu-toggle {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+
+    border-radius:
+        8px;
+
+    background:
+        var(--ui);
+
+    color:
+        var(--text-accent);
+
+    font-size:
+        1.15rem;
+
+    font-weight:
+        700;
+
+    line-height:
+        1;
+
+    box-shadow:
+        0 3px 8px rgba(var(--shadow-rgb), 0.10);
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.menu-toggle:hover {
+    background:
+        var(--ui-active);
+
+    color:
+        var(--text-accent);
+
+    box-shadow:
+        0 5px 10px rgba(var(--shadow-rgb), 0.14);
+}
+
+
+.menu-toggle[aria-expanded="true"] {
+    background:
+        var(--ui-active);
+
+    color:
+        var(--text-accent);
+
+    transform:
+        none;
+
+    box-shadow:
+        0 3px 8px rgba(var(--shadow-rgb), 0.10);
+}
+
+
+/* =========================================================
+   OFFSET
+========================================================= */
+
+.hero,
+.section {
+    scroll-margin-top: var(--header-height);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================================
+   HERO — CARROSSEL
+========================================================= */
+
+.hero-carousel {
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+.hero-carousel
+.descobrir-carousel-viewport {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+
+    border: 0;
+}
+
+
+.hero-carousel
+.descobrir-carousel-slide img {
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================================
+   HERO — CONTEÚDO
+========================================================= */
+
+.hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(470px, 42%);
+
+    margin-right:
+        clamp(
+            24px,
+            4vw,
+            56px
+        );
+
+    padding:
+        32px
+        36px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    background:
+        rgba(
+            247,
+            245,
+            241,
+            0.66
+        );
+
+    border-radius: 9px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(
+            var(--shadow-rgb),
+            0.16
+        );
+
+    backdrop-filter:
+        blur(4px);
+
+    -webkit-backdrop-filter:
+        blur(4px);
+}
+
+
+.hero h1 {
+    width: 100%;
+
+    margin: 0;
+
+    font-size:
+        clamp(
+            1.8rem,
+            3vw,
+            3.1rem
+        );
+
+    line-height: 0.95;
+
+    letter-spacing:
+        -0.055em;
+
+    text-align: center;
+}
+
+
+.hero p {
+    width: 100%;
+    max-width: 560px;
+
+    margin: 0;
+
+    color:
+        var(--text-soft);
+
+    line-height: 1.6;
+
+    text-align: justify;
+}
+
+
+.hero-highlight {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 5px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   HERO — DOTS
+========================================================= */
+
+.hero-carousel-dots {
+    z-index: 4;
+}
+
+
+/* =========================================================
+   HERO — LINKS DE AÇÃO
+========================================================= */
+
+.hero-actions {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.button-primary,
+.hero-secondary {
+    min-height: 46px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.5px solid var(--nature-olive);
+    border-radius: 9px;
+    background: var(--ui);
+    color: var(--text-accent);
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow:
+        0 3px 8px rgba(var(--shadow-rgb), 0.10);
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.button-primary:hover,
+.hero-secondary:hover {
+    background: var(--ui-active);
+    transform: translateY(-3px);
+    box-shadow:
+        0 5px 12px rgba(var(--shadow-rgb), 0.14);
+}
+
+/* =========================================================
+   SEÇÕES
+========================================================= */
+
+.section {
+    border-top: 1px solid transparent;
+}
+
+.section-header {
+    margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.section-header h2 {
+    margin: 0 0 10px;
+    font-size: clamp(2.1rem, 3.4vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.label-mobile {
+    display: none;
+}
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.tabs {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+/* =========================================================
+   SOLAPAS INTERNAS
+========================================================= */
+
+.tab-menu,
+.mapa-controles {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin: 0;
+    padding-top: 8px;
+}
+
+.tab-button,
+.filtro-mapa {
+    position: relative;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   DESKTOP — SOLAPAS INTERNAS / NOVO BRANDING
+========================================================= */
+
+@media (min-width: 701px) {
+    /* CONTENEDOR */
+    .tab-menu,
+    .mapa-controles {
+        position: relative;
+        gap: 4px;
+    }
+    /* SOMBRA INFERIOR — SUBSTITUI A LINHA */
+    .tab-menu::after,
+    .mapa-controles::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        pointer-events: none;
+        box-shadow:
+            0 6px 14px rgba(var(--shadow-rgb), 0.10);
+    }
+    /* =====================================================
+       SOLAPAS INATIVAS
+    ====================================================== */
+    .tab-button,
+    .filtro-mapa {
+        min-width: 100px;
+        height: 38px;
+        min-height: 38px;
+        padding: 0 14px;
+        background: var(--ui);
+        color: var(--text-accent);
+        border-radius: 9px 9px 0 0;
+        font-size: 0.78rem;
+        font-weight: 545;
+        transform: none;
+        box-shadow:
+            0 -2px 5px rgba(var(--shadow-rgb), 0.08),
+            2px 0 4px rgba(var(--shadow-rgb), 0.05),
+            -2px 0 4px rgba(var(--shadow-rgb), 0.05);
+        transition:
+            height 0.2s ease,
+            transform 0.2s ease,
+            background 0.2s ease,
+            color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    /* =====================================================
+       SOLAPA ATIVA
+    ====================================================== */
+    .tab-button.ativo,
+    .filtro-mapa.ativo {
+        position: relative;
+        z-index: 3;
+        height: 42px;
+        min-height: 42px;
+        background: var(--ui-active);
+        color: var(--text-accent);
+        font-weight: 700;
+        transform: none;
+        box-shadow:
+            0 -5px 12px rgba(var(--shadow-rgb), 0.18),
+            4px 0 8px rgba(var(--shadow-rgb), 0.09),
+            -4px 0 8px rgba(var(--shadow-rgb), 0.09);
+    }
+}
+
+/* =========================================================
+   TAB CONTENT
+========================================================= */
+
+.tab-content {
+    display: none;
+    min-height: 0;
+    padding-top: 22px;
+}
+
+.tab-content.ativo {
+    display: block;
+    flex: 1 1 auto;
+}
+
+/* =========================================================
+   CARROSSEL — CONFIGURAÇÃO GERAL
+========================================================= */
+
+.descobrir-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.descobrir-carousel-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border: 0.5px solid var(--nature-olive);
+    background: var(--ui);
+    touch-action: pan-y;
+}
+
+.descobrir-carousel-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.8s ease-in-out,
+        visibility 0s linear 0.8s;
+}
+
+.descobrir-carousel-slide.ativo {
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transition:
+        opacity 0.8s ease-in-out,
+        visibility 0s linear 0s;
+}
+
+.descobrir-carousel-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.descobrir-carousel-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transform: translateX(-50%);
+}
+
+.descobrir-carousel-dot {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.descobrir-carousel-dot:hover {
+    transform: scale(1.15);
+}
+
+.descobrir-carousel-dot.ativo {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* =========================================================
+   MOSTRAR MAIS — CONFIGURAÇÃO GERAL
+========================================================= */
+
+.descobrir-extra {
+    display: none;
+    width: 100%;
+}
+
+.descobrir-extra.aberto {
+    display: block;
+}
+
+.mostrar-mais {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    padding: 7px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.mostrar-mais:hover {
+    opacity: 0.65;
+}
+
+.mostrar-mais-label {
+    padding-bottom: 2px;
+    border-bottom: 0;
+}
+
+.mostrar-mais-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+/* =========================================================
+   CONTEÚDO DUPLO
+========================================================= */
+
+.conteudo-duplo {
+    height: 100%;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 0.9fr);
+    gap: clamp(30px, 4vw, 55px);
+}
+
+/* =========================================================
+   PLACEHOLDERS
+========================================================= */
+
+.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ui);
+    color: var(--text-soft);
+    border: 1px solid var(--line-soft);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.imagem-grande {
+    min-height: 300px;
+}
+
+.texto-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.placeholder.linha {
+    height: 16px;
+    border: 0;
+}
+
+.placeholder.linha.titulo {
+    width: 78%;
+    height: 35px;
+}
+
+.placeholder.linha.grande {
+    width: 100%;
+}
+
+.placeholder.linha.media {
+    width: 75%;
+}
+
+/* =========================================================
+   DESCOBRIR — O LUGAR
+========================================================= */
+
+.lugar-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+    gap:
+        clamp(
+            30px,
+            4vw,
+            55px
+        );
+    align-items: stretch;
+}
+
+/* =========================================================
+   CARROSSEL
+========================================================= */
+
+.lugar-carousel {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+.lugar-copy {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+
+/* =========================================================
+   FRASE DESTACADA
+========================================================= */
+
+.lugar-destaque {
+    width: 100%;
+    margin:
+        0 0 18px;
+    padding: 0;
+    border: 0;
+    color:
+        var(--text);
+    font-size:
+        clamp(
+            0.92rem,
+            1.3vw,
+            1.1rem
+        );
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+}
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+.lugar-resumo {
+    width: 100%;
+}
+
+.lugar-copy p {
+    width: 100%;
+    margin:
+        0 0 12px;
+    color:
+        var(--text-soft);
+    font-size:
+        clamp(
+            0.82rem,
+            0.95vw,
+            0.94rem
+        );
+    line-height: 1.5;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.lugar-extra {
+    width: 100%;
+}
+
+.lugar-extra p:first-child {
+    margin-top: 18px;
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 901px) {
+    #descobrir
+    [data-panel="lugar"].ativo {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+    #descobrir
+    .lugar-layout {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+    #descobrir
+    .lugar-carousel {
+        min-height: 0;
+    }
+    #descobrir
+    .lugar-copy {
+        overflow: visible;
+    }
+
+/* =====================================================
+   EXPLORAR EXPANDIDO
+
+   A COLUNA DIREITA CRESCE.
+   O MAPA CONSERVA A ALTURA ORIGINAL.
+====================================================== */
+
+    #explorar.expandido {
+        height: auto;
+
+        min-height:
+            calc(
+                100vh -
+                var(--header-height)
+            );
+
+        max-height: none;
+
+        overflow: visible;
+
+        grid-template-rows:
+            auto
+            auto
+            auto;
+    }
+
+
+    #explorar.expandido
+    .mapa-container {
+        align-self:
+            start;
+    }
+
+
+    #explorar.expandido
+    .explorar-info {
+        min-height:
+            0;
+
+        overflow:
+            visible;
+    }
+
+    /* =====================================================
+       DESCOBRIR EXPANDIDO
+    ====================================================== */
+    #descobrir.expandido
+    [data-panel="lugar"].ativo {
+        overflow: visible;
+    }
+    #descobrir.expandido
+    .lugar-layout {
+        height: auto;
+        align-items: start;
+    }
+    #descobrir.expandido
+    .lugar-carousel {
+        align-self: start;
+    }
+}
+
+
+/* =========================================================
+   HISTÓRIA
+========================================================= */
+
+.historia-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+    gap: clamp(30px, 4vw, 55px);
+    align-items: start;
+}
+
+.historia-timeline {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 22px 28px 22px 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 0.5px solid var(--nature-olive);
+    background: var(--nature-olive-soft);
+}
+
+.timeline-line {
+    position: absolute;
+    top: 36px;
+    bottom: 36px;
+    left: 27px;
+    width: 1px;
+    background: var(--line-dark);
+}
+
+.timeline-item {
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-marker {
+    position: absolute;
+    top: 6px;
+    left: -34px;
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--line-dark);
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+.timeline-date {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-soft);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.timeline-title {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    line-height: 1.25;
+}
+
+.timeline-content p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+
+/* =========================================================
+   HISTÓRIA + PATRIMÓNIO
+========================================================= */
+
+.historia-copy,
+.patrimonio-copy {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.historia-destaque,
+.patrimonio-destaque {
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    color: var(--text);
+    font-size: clamp(0.92rem, 1.3vw, 1.1rem);
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.historia-resumo,
+.patrimonio-resumo {
+    width: 100%;
+}
+
+.historia-copy p,
+.patrimonio-copy p {
+    width: 100%;
+    margin: 0 0 12px;
+    color: var(--text-soft);
+    font-size: clamp(0.82rem, 0.95vw, 0.94rem);
+    line-height: 1.5;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.historia-bloco,
+.patrimonio-bloco {
+    width: 100%;
+    margin-top: 26px;
+}
+
+.historia-bloco:first-child,
+.patrimonio-bloco:first-child {
+    margin-top: 18px;
+}
+
+.historia-bloco h4,
+.patrimonio-bloco h4 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   PATRIMÓNIO
+========================================================= */
+
+.patrimonio-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+    gap: clamp(30px, 4vw, 55px);
+    align-items: start;
+}
+
+.patrimonio-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 24px 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 0.5px solid var(--nature-olive);
+    background: var(--nature-olive-soft);
+}
+
+.patrimonio-visual > h4 {
+    margin: 0 0 20px;
+    font-size: 1.15rem;
+    line-height: 1.25;
+}
+
+.patrimonio-sistema {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-left: 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.patrimonio-eixo {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 7px;
+    width: 1px;
+    background: var(--line-dark);
+}
+
+.patrimonio-item {
+    position: relative;
+    min-width: 0;
+}
+
+.patrimonio-marker {
+    position: absolute;
+    top: 4px;
+    left: -33px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--line-dark);
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+.patrimonio-item-content strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.88rem;
+}
+
+.patrimonio-item-content span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-soft);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.patrimonio-item-content p {
+    margin: 0;
+    max-width: 400px;
+    color: var(--text-soft);
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+
+.patrimonio-processo {
+    margin-top: 20px;
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--text-soft);
+    font-size: 0.64rem;
+    font-weight: 700;
+}
+
+.patrimonio-legal {
+    width: 100%;
+    margin: 20px 0 8px;
+    padding-left: 18px;
+    border-left: 1px solid var(--line-dark);
+}
+
+.patrimonio-legal-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.patrimonio-legal-item:last-child {
+    margin-bottom: 0;
+}
+
+.patrimonio-legal-item::before {
+    content: "";
+    position: absolute;
+    left: -23px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--line-dark);
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.patrimonio-legal-item span {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--text-soft);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.patrimonio-legal-item strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.88rem;
+}
+
+.patrimonio-legal-item p {
+    margin: 0;
+}
+
+.patrimonio-documentos {
+    width: 100%;
+    margin-top: 30px;
+    padding: 22px;
+    border: 1px solid var(--line-dark);
+    background: var(--surface);
+}
+
+.patrimonio-documentos h4 {
+    margin: 0 0 20px;
+    font-size: 1rem;
+}
+
+.documento-item {
+    padding: 14px 0;
+    border-top: 1px solid var(--line-soft);
+}
+
+.documento-item strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+}
+
+.documento-item p {
+    margin: 0;
+}
+
+.documentos-links {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.documentos-links a {
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--text);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+/* =========================================================
+   ARQUEOLOGIA — EXPLORAÇÃO MINEIRA
+========================================================= */
+
+.arqueologia-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+    gap: clamp(30px, 4vw, 55px);
+    align-items: stretch;
+}
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+.arqueologia-copy {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.arqueologia-destaque {
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    color: var(--text);
+    font-size: clamp(0.92rem, 1.3vw, 1.1rem);
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.arqueologia-resumo {
+    width: 100%;
+}
+
+.arqueologia-copy p {
+    width: 100%;
+    margin: 0 0 12px;
+    color: var(--text-soft);
+    font-size: clamp(0.82rem, 0.95vw, 0.94rem);
+    line-height: 1.5;
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* =========================================================
+   CONTEÚDO EXPANDIDO
+========================================================= */
+
+.arqueologia-extra {
+    width: 100%;
+}
+
+.arqueologia-bloco {
+    width: 100%;
+    margin-top: 26px;
+}
+
+.arqueologia-bloco:first-child {
+    margin-top: 18px;
+}
+
+.arqueologia-bloco h4 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   ARQUEOLOGIA — ENGENHARIA HIDRÁULICA
+========================================================= */
+
+.hidraulica-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+    gap:
+        clamp(
+            30px,
+            4vw,
+            55px
+        );
+    align-items: stretch;
+}
+
+/* =========================================================
+   DIAGRAMA HIDRÁULICO
+========================================================= */
+
+.hidraulica-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding:
+        22px 28px
+        22px 54px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border:
+        0.5px solid
+        var(--nature-olive);
+    background:
+        var(--nature-olive-soft);
+}
+
+.hidraulica-visual > h4 {
+    margin:
+        0 0 18px;
+    font-size:
+        1.15rem;
+    line-height:
+        1.25;
+}
+
+/* =========================================================
+   ESTRUTURA DO PERCURSO
+========================================================= */
+
+.hidraulica-sistema {
+    position: relative;
+    flex:
+        1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content:
+        space-between;
+}
+
+/* =========================================================
+   LINHA VERTICAL
+========================================================= */
+
+.hidraulica-eixo {
+    position: absolute;
+    top:
+        7px;
+    bottom:
+        7px;
+    left:
+        -27px;
+    width:
+        1px;
+    background:
+        var(--line-dark);
+}
+
+/* =========================================================
+   ETAPAS
+========================================================= */
+
+.hidraulica-item {
+    position: relative;
+    min-width: 0;
+    flex:
+        0 0 auto;
+}
+
+.hidraulica-marker {
+    position: absolute;
+    top:
+        4px;
+    left:
+        -33px;
+    width:
+        13px;
+    height:
+        13px;
+    border:
+        2px solid
+        var(--line-dark);
+    border-radius:
+        50%;
+    background:
+        var(--surface);
+    z-index:
+        2;
+}
+
+.hidraulica-item-content {
+    min-width:
+        0;
+}
+
+.hidraulica-item-content strong {
+    display:
+        block;
+    margin-bottom:
+        3px;
+    color:
+        var(--text);
+    font-size:
+        0.84rem;
+    line-height:
+        1.25;
+}
+
+.hidraulica-item-content > span {
+    display:
+        block;
+    margin-bottom:
+        4px;
+    color:
+        var(--text-soft);
+    font-size:
+        0.7rem;
+    font-weight:
+        700;
+}
+
+.hidraulica-item-content p {
+    margin:
+        0;
+    max-width:
+        390px;
+    color:
+        var(--text-soft);
+    font-size:
+        0.75rem;
+    line-height:
+        1.3;
+}
+
+/* =========================================================
+   TÚNEL DO PEDROSO — DESTAQUE
+========================================================= */
+
+.hidraulica-item-destaque {
+    padding:
+        8px 12px;
+    border:
+        1px solid
+        var(--line-soft);
+    background:
+        var(--ui);
+}
+
+.hidraulica-item-destaque
+.hidraulica-marker {
+    left:
+        -46px;
+}
+
+.hidraulica-dados {
+    display:
+        flex;
+    flex-wrap:
+        wrap;
+    gap:
+        5px 12px;
+    margin-top:
+        5px;
+}
+
+.hidraulica-dados span {
+    color:
+        var(--text);
+    font-size:
+        0.68rem;
+    font-weight:
+        700;
+}
+
+/* =========================================================
+   TEXTO — ENGENHARIA HIDRÁULICA
+========================================================= */
+
+.hidraulica-copy {
+    width:
+        100%;
+    min-width:
+        0;
+    min-height:
+        0;
+    display:
+        flex;
+    flex-direction:
+        column;
+    align-items:
+        flex-start;
+}
+
+/* =========================================================
+   FRASE DESTACADA
+========================================================= */
+
+.hidraulica-destaque {
+    width:
+        100%;
+    margin:
+        0 0 18px;
+    padding:
+        0;
+    border:
+        0;
+    color:
+        var(--text);
+    font-size:
+        clamp(
+            0.92rem,
+            1.3vw,
+            1.1rem
+        );
+    font-weight:
+        700;
+    line-height:
+        1.45;
+    text-align:
+        center;
+}
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+.hidraulica-resumo {
+    width:
+        100%;
+}
+
+.hidraulica-copy p {
+    width:
+        100%;
+    margin:
+        0 0 12px;
+    color:
+        var(--text-soft);
+    font-size:
+        clamp(
+            0.82rem,
+            0.95vw,
+            0.94rem
+        );
+    line-height:
+        1.5;
+    text-align:
+        justify;
+    hyphens:
+        auto;
+}
+
+/* =========================================================
+   CONTEÚDO EXTRA
+========================================================= */
+
+.hidraulica-extra {
+    width:
+        100%;
+}
+
+.hidraulica-bloco {
+    width:
+        100%;
+    margin-top:
+        26px;
+}
+
+.hidraulica-bloco:first-child {
+    margin-top:
+        18px;
+}
+
+.hidraulica-bloco h4 {
+    margin:
+        0 0 10px;
+    color:
+        var(--text);
+    font-size:
+        1rem;
+    line-height:
+        1.3;
+}
+
+/* =========================================================
+   DADOS DO TÚNEL
+========================================================= */
+
+.hidraulica-estatisticas {
+    width:
+        100%;
+    margin:
+        18px 0 20px;
+    display:
+        grid;
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(
+                0,
+                1fr
+            )
+        );
+    border-top:
+        1px solid
+        var(--line-dark);
+    border-bottom:
+        1px solid
+        var(--line-dark);
+}
+
+.hidraulica-estatisticas div {
+    padding:
+        15px 12px;
+    display:
+        flex;
+    flex-direction:
+        column;
+    align-items:
+        center;
+    justify-content:
+        center;
+    gap:
+        4px;
+    text-align:
+        center;
+}
+
+.hidraulica-estatisticas div
++ div {
+    border-left:
+        1px solid
+        var(--line-soft);
+}
+
+.hidraulica-estatisticas strong {
+    font-size:
+        1.15rem;
+}
+
+.hidraulica-estatisticas span {
+    color:
+        var(--text-soft);
+    font-size:
+        0.7rem;
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 901px) {
+    #arqueologia
+    [data-panel="hidraulica"].ativo {
+        display:
+            flex;
+        flex-direction:
+            column;
+        min-height:
+            0;
+        overflow:
+            hidden;
+    }
+    #arqueologia
+    .hidraulica-layout {
+        flex:
+            1 1 auto;
+        min-height:
+            0;
+    }
+    #arqueologia
+    .hidraulica-visual {
+        min-height:
+            0;
+    }
+    #arqueologia
+    .hidraulica-copy {
+        overflow:
+            visible;
+    }
+    /* =====================================================
+       AO ABRIR MOSTRAR MAIS
+       APENAS A DIREITA CRESCE.
+    ====================================================== */
+    #arqueologia.expandido
+    [data-panel="hidraulica"].ativo {
+        overflow:
+            visible;
+    }
+    #arqueologia.expandido
+    .hidraulica-layout {
+        height:
+            auto;
+        align-items:
+            start;
+    }
+    #arqueologia.expandido
+    .hidraulica-visual {
+        align-self:
+            start;
+    }
+}
+
+
+/* =========================================================
+   ARQUEOLOGIA — PROCESSAMENTO DO MINÉRIO
+========================================================= */
+
+.processamento-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+    gap:
+        clamp(
+            30px,
+            4vw,
+            55px
+        );
+    align-items: stretch;
+}
+
+/* =========================================================
+   VISUAL — DA ROCHA AO OURO
+========================================================= */
+
+.processamento-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding:
+        22px 28px
+        22px 54px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border:
+        0.5px solid
+        var(--nature-olive);
+    background:
+        var(--nature-olive-soft);
+}
+
+.processamento-visual > h4 {
+    margin:
+        0 0 18px;
+    font-size:
+        1.15rem;
+    line-height:
+        1.25;
+}
+
+/* =========================================================
+   SISTEMA
+========================================================= */
+
+.processamento-sistema {
+    position: relative;
+    flex:
+        1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content:
+        space-between;
+}
+
+/* =========================================================
+   EIXO
+========================================================= */
+
+.processamento-eixo {
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: -27px;
+    width: 1px;
+    background:
+        var(--line-dark);
+}
+
+/* =========================================================
+   ETAPAS
+========================================================= */
+
+.processamento-item {
+    position: relative;
+    min-width: 0;
+    flex:
+        0 0 auto;
+}
+
+.processamento-marker {
+    position: absolute;
+    top: 4px;
+    left: -33px;
+    width: 13px;
+    height: 13px;
+    border:
+        2px solid
+        var(--line-dark);
+    border-radius:
+        50%;
+    background:
+        var(--surface);
+    z-index: 2;
+}
+
+.processamento-item-content {
+    min-width: 0;
+}
+
+.processamento-item-content strong {
+    display: block;
+    margin-bottom: 4px;
+    color:
+        var(--text);
+    font-size:
+        0.88rem;
+    line-height:
+        1.25;
+}
+
+.processamento-item-content p {
+    margin: 0;
+    max-width: 390px;
+    color:
+        var(--text-soft);
+    font-size:
+        0.76rem;
+    line-height:
+        1.35;
+}
+
+/* =========================================================
+   ETAPAS JÁ EXPLICADAS
+========================================================= */
+
+.processamento-item-secundario {
+    opacity: 0.62;
+}
+
+/* =========================================================
+   ETAPAS PRINCIPAIS
+========================================================= */
+
+.processamento-item-principal {
+    padding:
+        7px 12px;
+    border:
+        1px solid
+        var(--line-soft);
+    background:
+        var(--ui);
+}
+
+.processamento-item-principal
+.processamento-marker {
+    left:
+        -46px;
+}
+
+/* =========================================================
+   ROCHA → MATERIAL CONCENTRADO
+========================================================= */
+
+.processamento-sequencia {
+    margin-top: 18px;
+    padding-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content:
+        space-between;
+    gap: 8px;
+    border-top:
+        1px solid
+        var(--line-soft);
+    color:
+        var(--text-soft);
+    font-size:
+        0.66rem;
+    font-weight:
+        700;
+}
+
+.processamento-sequencia strong {
+    color:
+        var(--text);
+    text-align:
+        right;
+}
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+.processamento-copy {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items:
+        flex-start;
+}
+
+/* =========================================================
+   FRASE DESTACADA
+========================================================= */
+
+.processamento-destaque {
+    width: 100%;
+    margin:
+        0 0 18px;
+    padding: 0;
+    border: 0;
+    color:
+        var(--text);
+    font-size:
+        clamp(
+            0.92rem,
+            1.3vw,
+            1.1rem
+        );
+    font-weight:
+        700;
+    line-height:
+        1.45;
+    text-align:
+        center;
+}
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.processamento-resumo {
+    width: 100%;
+}
+
+.processamento-copy p {
+    width: 100%;
+    margin:
+        0 0 12px;
+    color:
+        var(--text-soft);
+    font-size:
+        clamp(
+            0.82rem,
+            0.95vw,
+            0.94rem
+        );
+    line-height:
+        1.5;
+    text-align:
+        justify;
+    hyphens:
+        auto;
+}
+
+/* =========================================================
+   CONTEÚDO EXPANDIDO
+========================================================= */
+
+.processamento-extra {
+    width: 100%;
+}
+
+.processamento-bloco {
+    width: 100%;
+    margin-top:
+        26px;
+}
+
+.processamento-bloco:first-child {
+    margin-top:
+        18px;
+}
+
+.processamento-bloco h4 {
+    margin:
+        0 0 10px;
+    color:
+        var(--text);
+    font-size:
+        1rem;
+    line-height:
+        1.3;
+}
+
+/* =========================================================
+   CADEIA COMPLETA
+========================================================= */
+
+.processamento-cadeia {
+    width: 100%;
+    margin:
+        20px 0;
+    padding:
+        16px 0;
+    display: flex;
+    align-items: center;
+    justify-content:
+        space-between;
+    gap: 6px;
+    border-top:
+        1px solid
+        var(--line-dark);
+    border-bottom:
+        1px solid
+        var(--line-dark);
+}
+
+.processamento-cadeia div {
+    flex:
+        1 1 0;
+    min-width:
+        0;
+    font-size:
+        0.66rem;
+    font-weight:
+        700;
+    text-align:
+        center;
+}
+
+.processamento-cadeia span {
+    flex:
+        0 0 auto;
+    color:
+        var(--text-soft);
+    font-size:
+        0.8rem;
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 901px) {
+    #arqueologia
+    [data-panel="processamento"].ativo {
+        display: flex;
+        flex-direction:
+            column;
+        min-height:
+            0;
+        overflow:
+            hidden;
+    }
+    #arqueologia
+    .processamento-layout {
+        flex:
+            1 1 auto;
+        min-height:
+            0;
+    }
+    #arqueologia
+    .processamento-visual {
+        min-height:
+            0;
+    }
+    #arqueologia
+    .processamento-copy {
+        overflow:
+            visible;
+    }
+    /* =====================================================
+       MOSTRAR MAIS
+       O BLOCO ESQUERDO FICA FIXO.
+    ====================================================== */
+    #arqueologia.expandido
+    [data-panel="processamento"].ativo {
+        overflow:
+            visible;
+    }
+    #arqueologia.expandido
+    .processamento-layout {
+        height:
+            auto;
+        align-items:
+            start;
+    }
+    #arqueologia.expandido
+    .processamento-visual {
+        align-self:
+            start;
+    }
+}
+
+
+/* =========================================================
+   PROCESSO
+========================================================= */
+
+.processo {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.processo-step {
+    flex: 1 1 0;
+    min-height: 130px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-dark);
+    background: var(--surface);
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* =========================================================
+   NATUREZA — PAISAGEM
+========================================================= */
+
+.natureza-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+    gap:
+        clamp(
+            30px,
+            4vw,
+            55px
+        );
+    align-items: stretch;
+}
+
+/* =========================================================
+   CARROSSEL
+========================================================= */
+
+.natureza-carousel {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+.natureza-copy {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* =========================================================
+   FRASE DESTACADA
+========================================================= */
+
+.natureza-destaque {
+    width: 100%;
+    margin:
+        0 0 18px;
+    padding: 0;
+    border: 0;
+    color:
+        var(--text);
+    font-size:
+        clamp(
+            0.92rem,
+            1.3vw,
+            1.1rem
+        );
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+}
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.natureza-resumo {
+    width: 100%;
+}
+
+.natureza-copy p {
+    width: 100%;
+    margin:
+        0 0 12px;
+    color:
+        var(--text-soft);
+    font-size:
+        clamp(
+            0.82rem,
+            0.95vw,
+            0.94rem
+        );
+    line-height: 1.5;
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* =========================================================
+   CONTEÚDO EXTRA
+========================================================= */
+
+.natureza-extra {
+    width: 100%;
+}
+
+.natureza-bloco {
+    width: 100%;
+    margin-top: 26px;
+}
+
+.natureza-bloco:first-child {
+    margin-top: 18px;
+}
+
+.natureza-bloco h4 {
+    margin:
+        0 0 10px;
+    color:
+        var(--text);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   CONCLUSÃO
+========================================================= */
+
+.natureza-conclusao {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top:
+        1px solid
+        var(--line-dark);
+}
+
+.natureza-conclusao p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 901px) {
+    /*
+       PAINEL PAISAGEM
+    */
+    #natureza
+    [data-panel="paisagem"].ativo {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+    #natureza
+    .natureza-layout {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+    #natureza
+    .natureza-carousel {
+        min-height: 0;
+    }
+    #natureza
+    .natureza-copy {
+        overflow: visible;
+    }
+    /* =====================================================
+       NATUREZA EXPANDIDA
+    ====================================================== */
+    #natureza.expandido {
+        height: auto;
+        min-height:
+            calc(
+                100vh -
+                var(--header-height)
+            );
+        max-height: none;
+        overflow: visible;
+    }
+    #natureza.expandido
+    [data-panel="paisagem"].ativo {
+        overflow: visible;
+    }
+    #natureza.expandido
+    .natureza-layout {
+        height: auto;
+        align-items: start;
+    }
+    /*
+       O JavaScript bloqueia a altura
+       original do carrossel antes de
+       abrir Mostrar mais.
+    */
+    #natureza.expandido
+    .natureza-carousel {
+        align-self: start;
+    }
+}
+
+/* =========================================================
+   NATUREZA — FLORA
+========================================================= */
+
+/* =========================================================
+   PEQUENA LEITURA BOTÂNICA
+========================================================= */
+
+.flora-especies {
+    width: 100%;
+    margin:
+        20px 0 8px;
+    display: grid;
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+    border-top:
+        1px solid
+        var(--line-dark);
+    border-bottom:
+        1px solid
+        var(--line-dark);
+}
+
+.flora-especie {
+    min-width: 0;
+    padding:
+        15px 14px;
+}
+
+.flora-especie:nth-child(even) {
+    border-left:
+        1px solid
+        var(--line-soft);
+}
+
+.flora-especie:nth-child(n + 3) {
+    border-top:
+        1px solid
+        var(--line-soft);
+}
+
+.flora-especie strong {
+    display: block;
+    margin-bottom:
+        5px;
+    color:
+        var(--text);
+    font-size:
+        0.78rem;
+    line-height:
+        1.25;
+}
+
+.flora-especie span {
+    display: block;
+    color:
+        var(--text-soft);
+    font-size:
+        0.72rem;
+    line-height:
+        1.35;
+}
+
+/* =========================================================
+   NOTA SOBRE ENDEMISMOS
+========================================================= */
+
+.flora-nota {
+    padding:
+        18px 20px;
+    border:
+        1px solid
+        var(--line-soft);
+    background:
+        var(--surface);
+}
+
+.flora-nota h4 {
+    margin-top: 0;
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 901px) {
+    /*
+       PAINEL FLORA
+    */
+    #natureza
+    [data-panel="flora"].ativo {
+        display: flex;
+        flex-direction:
+            column;
+        min-height: 0;
+        overflow: hidden;
+    }
+    #natureza
+    [data-panel="flora"]
+    .natureza-layout {
+        flex:
+            1 1 auto;
+        min-height: 0;
+    }
+    #natureza
+    .flora-carousel {
+        min-height: 0;
+    }
+    #natureza
+    .flora-copy {
+        overflow: visible;
+    }
+    /* =====================================================
+       FLORA EXPANDIDA
+    ====================================================== */
+    #natureza.expandido
+    [data-panel="flora"].ativo {
+        overflow: visible;
+    }
+    #natureza.expandido
+    [data-panel="flora"]
+    .natureza-layout {
+        height: auto;
+        align-items: start;
+    }
+    #natureza.expandido
+    .flora-carousel {
+        align-self: start;
+    }
+}
+
+
+/* =========================================================
+   NATUREZA — FAUNA
+========================================================= */
+
+/* =========================================================
+   DESTAQUE MORCEGOS
+========================================================= */
+
+.fauna-destaque {
+    width: 100%;
+    margin:
+        18px 0 6px;
+    padding:
+        16px 18px;
+    border-top:
+        1px solid
+        var(--line-dark);
+    border-bottom:
+        1px solid
+        var(--line-dark);
+    text-align: center;
+}
+
+.fauna-destaque strong {
+    color:
+        var(--text);
+    font-size:
+        0.72rem;
+    line-height:
+        1.4;
+    letter-spacing:
+        0.04em;
+}
+
+/* =========================================================
+   NOTA DE CONTEXTO REGIONAL
+========================================================= */
+
+.fauna-nota {
+    width: 100%;
+    margin:
+        18px 0 6px;
+    padding:
+        15px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border:
+        1px solid
+        var(--line-soft);
+    background:
+        var(--surface);
+}
+
+.fauna-nota strong {
+    color:
+        var(--text);
+    font-size:
+        0.7rem;
+    line-height:
+        1.3;
+}
+
+.fauna-nota span {
+    color:
+        var(--text-soft);
+    font-size:
+        0.74rem;
+    line-height:
+        1.45;
+}
+
+/* =========================================================
+   GRUPOS DE FAUNA / HABITATS
+========================================================= */
+
+.fauna-grupos {
+    width: 100%;
+    margin:
+        20px 0 8px;
+    display: grid;
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+    border-top:
+        1px solid
+        var(--line-dark);
+    border-bottom:
+        1px solid
+        var(--line-dark);
+}
+
+.fauna-grupo {
+    min-width: 0;
+    padding:
+        15px 14px;
+}
+
+.fauna-grupo:nth-child(even) {
+    border-left:
+        1px solid
+        var(--line-soft);
+}
+
+.fauna-grupo:nth-child(n + 3) {
+    border-top:
+        1px solid
+        var(--line-soft);
+}
+
+.fauna-grupo strong {
+    display: block;
+    margin-bottom:
+        5px;
+    color:
+        var(--text);
+    font-size:
+        0.75rem;
+    line-height:
+        1.25;
+}
+
+.fauna-grupo span {
+    display: block;
+    color:
+        var(--text-soft);
+    font-size:
+        0.72rem;
+    line-height:
+        1.35;
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 901px) {
+    /*
+       PAINEL FAUNA
+    */
+    #natureza
+    [data-panel="fauna"].ativo {
+        display: flex;
+        flex-direction:
+            column;
+        min-height: 0;
+        overflow: hidden;
+    }
+    #natureza
+    [data-panel="fauna"]
+    .natureza-layout {
+        flex:
+            1 1 auto;
+        min-height: 0;
+    }
+    #natureza
+    .fauna-carousel {
+        min-height: 0;
+    }
+    #natureza
+    .fauna-copy {
+        overflow: visible;
+    }
+    /* =====================================================
+       FAUNA EXPANDIDA
+    ====================================================== */
+    #natureza.expandido
+    [data-panel="fauna"].ativo {
+        overflow: visible;
+    }
+    #natureza.expandido
+    [data-panel="fauna"]
+    .natureza-layout {
+        height: auto;
+        align-items: start;
+    }
+    #natureza.expandido
+    .fauna-carousel {
+        align-self: start;
+    }
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.cards-grid {
+    height: 100%;
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    min-height: 280px;
+}
+
+/* =========================================================
+   EXPLORAR
+========================================================= */
+
+#explorar {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(360px, 0.85fr);
+    grid-template-rows:
+        auto
+        auto
+        minmax(0, 1fr);
+    grid-template-areas:
+        "titulo titulo"
+        "mapa subtitulo"
+        "mapa percursos";
+    column-gap: clamp(25px, 3vw, 45px);
+    row-gap: 8px;
+}
+
+#explorar .section-header {
+    grid-area: titulo;
+    margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.mapa-container {
+    grid-area: mapa;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#explorar .mapa-controles {
+    flex: 0 0 auto;
+    padding-top: 4px;
+}
+
+.mapa {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    border: 0.5px solid var(--nature-olive);
+    overflow: hidden;
+}
+
+#explorar .subsection-header {
+    grid-area: subtitulo;
+    margin: 0;
+}
+
+.percursos-grid {
+    grid-area: percursos;
+    min-height: 0;
+    display: grid;
+    grid-template-rows:
+        repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* =========================================================
+   PERCURSOS
+========================================================= */
+
+.percurso-card {
+    position: relative;
+    min-height: 0;
+    padding: 16px 50px 16px 16px;
+    border: 1px solid var(--line-dark);
+    background: var(--surface);
+}
+
+.percurso-card h4 {
+    margin: 0 0 7px;
+    font-size: 0.95rem;
+}
+
+.percurso-card p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.78rem;
+}
+
+.percurso-toggle {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+}
+
+.percurso-extra {
+    display: none;
+    margin-top: 10px;
+    color: var(--text-soft);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.percurso-card.aberto .percurso-extra {
+    display: block;
+}
+
+/* =========================================================
+   EXPLORAR — INFORMAÇÃO LATERAL
+========================================================= */
+
+.explorar-info {
+    grid-area: percursos;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    border-top: 0;
+}
+
+
+/* =========================================================
+   GRUPOS
+========================================================= */
+
+.explorar-grupo,
+.planear-grupo {
+    width: 100%;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        var(--line-soft);
+
+    border-radius:
+        9px;
+
+    background:
+        var(--bg);
+
+    box-shadow:
+        0 3px 8px rgba(var(--shadow-rgb), 0.08);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================================
+   BOTÃO DO GRUPO
+========================================================= */
+
+.explorar-grupo-toggle,
+.accordion-button {
+    width: 100%;
+    min-height: 47px;
+
+    padding:
+        0 12px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border: 0;
+
+    background:
+        var(--ui);
+
+    color:
+        var(--text-accent);
+
+    font-size:
+        0.78rem;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        0.04em;
+
+    text-align:
+        left;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* =========================================================
+   HOVER — GRUPO FECHADO
+========================================================= */
+
+.explorar-grupo:not(.aberto)
+.explorar-grupo-toggle:hover,
+.planear-grupo:not(.aberto)
+.accordion-button:hover {
+    background:
+        var(--ui-active);
+
+    color:
+        var(--text-accent);
+}
+
+
+/* =========================================================
+   GRUPO ABERTO
+========================================================= */
+
+.explorar-grupo.aberto,
+.planear-grupo.aberto {
+    border-color:
+        var(--line);
+
+    box-shadow:
+        0 5px 12px rgba(var(--shadow-rgb), 0.12);
+}
+
+
+.explorar-grupo.aberto
+.explorar-grupo-toggle,
+.planear-grupo.aberto
+.accordion-button {
+    background:
+        var(--ui-active);
+
+    color:
+        var(--text-accent);
+}
+
+
+/* =========================================================
+   ÍCONE + / −
+========================================================= */
+
+.explorar-grupo-icon,
+.accordion-icon {
+    flex:
+        0 0 auto;
+
+    color:
+        var(--text-accent);
+
+    font-size:
+        1.15rem;
+
+    font-weight:
+        700;
+
+    line-height:
+        1;
+}
+
+
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.explorar-grupo-conteudo {
+    display: none;
+
+    width: 100%;
+
+    padding:
+        2px 12px
+        12px;
+}
+
+
+.explorar-grupo.aberto
+.explorar-grupo-conteudo {
+    display:
+        block;
+}
+
+/* =========================================================
+   ITEM
+========================================================= */
+
+.explorar-item {
+    width: 100%;
+    padding:
+        11px 0;
+    border-top:
+        1px solid
+        var(--line-soft);
+}
+
+.explorar-grupo-conteudo
+.explorar-item:first-of-type {
+    border-top: 0;
+}
+
+.explorar-item h4 {
+    margin:
+        0 0 5px;
+    color:
+        var(--text);
+    font-size:
+        0.9rem;
+    line-height:
+        1.25;
+}
+
+.explorar-item p {
+    margin:
+        0;
+    color:
+        var(--text-soft);
+    font-size:
+        0.75rem;
+    line-height:
+        1.4;
+}
+
+/* =========================================================
+   TRILHOS
+========================================================= */
+
+.explorar-trilho {
+    padding:
+        10px 0
+        11px;
+}
+
+.explorar-dados {
+    width: 100%;
+    margin-top:
+        9px;
+    display: grid;
+    grid-template-columns:
+        repeat(
+            4,
+            minmax(0, 1fr)
+        );
+    border-top:
+        1px solid
+        var(--line-soft);
+    border-bottom:
+        1px solid
+        var(--line-soft);
+}
+
+.explorar-dados span {
+    min-width: 0;
+    padding:
+        7px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color:
+        var(--text-soft);
+    font-size:
+        0.61rem;
+    line-height:
+        1.2;
+}
+
+.explorar-dados span:first-child {
+    padding-left: 0;
+}
+
+.explorar-dados span + span {
+    border-left:
+        1px solid
+        var(--line-soft);
+}
+
+.explorar-dados strong {
+    color:
+        var(--text);
+    font-size:
+        0.69rem;
+    font-weight:
+        700;
+}
+
+/* =========================================================
+   ITENS COMPACTOS
+========================================================= */
+
+.explorar-item-compacto {
+    padding:
+        9px 0;
+}
+
+.explorar-item-cabecalho {
+    width: 100%;
+    margin-bottom:
+        5px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.explorar-item-cabecalho h4 {
+    margin: 0;
+}
+
+.explorar-item-cabecalho > span {
+    flex:
+        0 0 auto;
+    color:
+        var(--text-soft);
+    font-size:
+        0.61rem;
+    font-weight:
+        700;
+    letter-spacing:
+        0.02em;
+    text-align:
+        right;
+}
+
+/* =========================================================
+   META
+========================================================= */
+
+.explorar-meta {
+    margin-top:
+        5px;
+    color:
+        var(--text);
+    font-size:
+        0.66rem;
+    font-weight:
+        700;
+}
+
+/* =========================================================
+   NOTAS
+========================================================= */
+
+.explorar-nota {
+    margin:
+        9px 0 0;
+    padding:
+        8px 10px;
+    border-left:
+        2px solid
+        var(--line-dark);
+    background:
+        var(--ui);
+    color:
+        var(--text-soft);
+    font-size:
+        0.68rem;
+    line-height:
+        1.4;
+}
+
+.explorar-nota-topo {
+    margin:
+        5px 0
+        7px;
+}
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+.explorar-tags {
+    margin-top:
+        9px;
+    display: flex;
+    flex-wrap: wrap;
+    gap:
+        5px;
+}
+
+.explorar-tags span {
+    padding:
+        4px 7px;
+    border:
+        1px solid
+        var(--line-soft);
+    color:
+        var(--text-soft);
+    font-size:
+        0.62rem;
+    font-weight:
+        700;
+}
+
+
+/* =========================================================
+   LEAFLET
+========================================================= */
+
+.leaflet-container {
+    width: 100%;
+    height: 100%;
+    background: #dddddd;
+    font-family:
+        Verdana,
+        Geneva,
+        sans-serif;
+}
+
+.leaflet-container img {
+    max-width: none !important;
+}
+
+.mapa-icone {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--text);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+/* =========================================================
+   PLANEAR
+========================================================= */
+
+.planear-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr);
+    gap: 10px;
+}
+
+
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.accordion-content {
+    display: none;
+    width: 100%;
+    padding:
+        4px 24px
+        26px;
+    color:
+        var(--text-soft);
+    font-size:
+        0.85rem;
+    line-height:
+        1.55;
+}
+
+.planear-grupo.aberto
+.accordion-content {
+    display:
+        block;
+}
+
+.planear-conteudo {
+    width: 100%;
+    max-width: none;
+}
+
+/* =========================================================
+   BLOCOS DE TEXTO
+========================================================= */
+
+.planear-bloco {
+    width: 100%;
+    padding:
+        20px 0;
+    border-top:
+        1px solid
+        var(--line-soft);
+}
+
+.planear-bloco:first-child {
+    padding-top:
+        8px;
+    border-top:
+        0;
+}
+
+.planear-bloco:last-child {
+    padding-bottom:
+        0;
+}
+
+.planear-bloco h4 {
+    margin:
+        0 0 10px;
+    color:
+        var(--text-accent);
+    font-size:
+        0.95rem;
+    line-height:
+        1.3;
+}
+
+.planear-bloco p {
+    width: 100%;
+    margin:
+        0 0 10px;
+    color:
+        var(--text-soft);
+    font-size:
+        0.85rem;
+    line-height:
+        1.55;
+}
+
+.planear-bloco p:last-child {
+    margin-bottom:
+        0;
+}
+
+/* =========================================================
+   DESTAQUE
+========================================================= */
+
+.planear-destaque {
+    margin-top:
+        14px !important;
+    padding:
+        12px 16px;
+    border-left:
+        2px solid
+        var(--line);
+    background:
+        var(--ui);
+    color:
+        var(--text-accent);
+    font-weight:
+        700;
+}
+
+.planear-meta {
+    color:
+        var(--text-accent);
+    font-size:
+        0.75rem !important;
+    font-weight:
+        700;
+}
+
+/* =========================================================
+   DADOS
+========================================================= */
+
+.planear-dados {
+    width: 100%;
+    margin:
+        15px 0;
+    display: flex;
+    flex-wrap: wrap;
+    border-top:
+        1px solid
+        var(--line-soft);
+    border-bottom:
+        1px solid
+        var(--line-soft);
+}
+
+.planear-dado {
+    min-width:
+        160px;
+    padding:
+        12px 18px
+        12px 0;
+    display:
+        flex;
+    flex-direction:
+        column;
+    gap:
+        3px;
+}
+
+.planear-dado + .planear-dado {
+    padding-left:
+        18px;
+    border-left:
+        1px solid
+        var(--line-soft);
+}
+
+.planear-dado strong {
+    color:
+        var(--text-accent);
+    font-size:
+        0.8rem;
+}
+
+.planear-dado span {
+    color:
+        var(--text-soft);
+    font-size:
+        0.7rem;
+}
+
+/* =========================================================
+   PERCURSOS
+========================================================= */
+
+.planear-resumo-percursos {
+    width: 100%;
+    margin:
+        15px 0;
+}
+
+.planear-percurso {
+    width: 100%;
+    padding:
+        12px 0;
+    display:
+        grid;
+    grid-template-columns:
+        minmax(220px, 1.8fr)
+        repeat(3, minmax(100px, 0.7fr));
+    gap:
+        15px;
+    align-items:
+        center;
+    border-top:
+        1px solid
+        var(--line-soft);
+}
+
+.planear-percurso:last-child {
+    border-bottom:
+        1px solid
+        var(--line-soft);
+}
+
+.planear-percurso strong {
+    color:
+        var(--text-accent);
+    font-size:
+        0.82rem;
+}
+
+.planear-percurso span {
+    color:
+        var(--text-soft);
+    font-size:
+        0.75rem;
+}
+
+/* =========================================================
+   CONTACTOS
+========================================================= */
+
+.planear-contactos {
+    margin:
+        12px 0;
+    display:
+        flex;
+    flex-wrap:
+        wrap;
+    gap:
+        10px 24px;
+}
+
+.planear-contactos a {
+    padding-bottom:
+        2px;
+    border-bottom:
+        1px solid
+        var(--line-soft);
+    color:
+        var(--text-accent);
+    font-size:
+        0.8rem;
+    font-weight:
+        700;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.planear-contactos a:hover {
+    color:
+        var(--text-accent);
+    border-color:
+        var(--line);
+}
+
+/* =========================================================
+   LINK EXTERNO
+========================================================= */
+
+.external-link {
+    display:
+        inline-block;
+    margin-top:
+        10px;
+    padding-bottom:
+        3px;
+    border-bottom:
+        1px solid
+        var(--line-soft);
+    color:
+        var(--text-accent);
+    font-size:
+        0.72rem;
+    font-weight:
+        700;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.external-link:hover {
+    color:
+        var(--text-accent);
+    border-color:
+        var(--line);
+}
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+.planear-tags {
+    margin:
+        12px 0 16px;
+    display:
+        flex;
+    flex-wrap:
+        wrap;
+    gap:
+        7px;
+}
+
+.planear-tags span {
+    padding:
+        6px 9px;
+    border:
+        1px solid
+        var(--line-soft);
+    border-radius:
+        6px;
+    background:
+        var(--ui);
+    color:
+        var(--text-accent);
+    font-size:
+        0.7rem;
+    font-weight:
+        700;
+}
+
+/* =========================================================
+   INFORMAÇÃO A CONFIRMAR
+========================================================= */
+
+.planear-confirmar {
+    width: 100%;
+    margin:
+        14px 0;
+}
+
+.planear-confirmar span {
+    position:
+        relative;
+    width:
+        100%;
+    padding:
+        9px 0
+        9px 18px;
+    display:
+        block;
+    border-top:
+        1px solid
+        var(--line-soft);
+    color:
+        var(--text-soft);
+    font-size:
+        0.8rem;
+}
+
+.planear-confirmar span:last-child {
+    border-bottom:
+        1px solid
+        var(--line-soft);
+}
+
+.planear-confirmar span::before {
+    content:
+        "—";
+    position:
+        absolute;
+    left:
+        0;
+    color:
+        var(--text-accent);
+}
+
+/* =========================================================
+   AVISO
+========================================================= */
+
+.planear-aviso {
+    margin-top:
+        14px !important;
+    padding:
+        10px 12px;
+    border-left:
+        2px solid
+        var(--line);
+    background:
+        var(--ui);
+    color:
+        var(--text-accent);
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 901px) {
+    .hero,
+    .section {
+        width: min(var(--max-width), 90%);
+        height: calc(100vh - var(--header-height));
+        min-height: calc(100vh - var(--header-height));
+        max-height: calc(100vh - var(--header-height));
+        margin: 0 auto;
+        padding: clamp(22px, 3vh, 42px) 0;
+        overflow: hidden;
+    }
+    .section:not(#explorar) {
+        display: flex;
+        flex-direction: column;
+    }
+    #descobrir .tab-content.ativo {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+    #descobrir .descobrir-layout,
+    #descobrir .historia-layout,
+    #descobrir .patrimonio-layout {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+    #descobrir .descobrir-copy,
+    #descobrir .historia-copy,
+    #descobrir .patrimonio-copy {
+        overflow: visible;
+    }
+    #descobrir .descobrir-carousel,
+    #descobrir .historia-timeline,
+    #descobrir .patrimonio-visual {
+        min-height: 0;
+    }
+    /* =====================================================
+       DESCOBRIR EXPANDIDO
+    ====================================================== */
+    #descobrir.expandido {
+        height: auto;
+        min-height: calc(100vh - var(--header-height));
+        max-height: none;
+        overflow: visible;
+    }
+    #descobrir.expandido .tab-content.ativo {
+        overflow: visible;
+    }
+    #descobrir.expandido .descobrir-layout,
+    #descobrir.expandido .historia-layout,
+    #descobrir.expandido .patrimonio-layout {
+        height: auto;
+        align-items: start;
+    }
+    #descobrir.expandido .descobrir-carousel {
+        height: 620px;
+    }
+    #descobrir.expandido .historia-timeline,
+    #descobrir.expandido .patrimonio-visual {
+        align-self: start;
+    }
+    /* =====================================================
+       ARQUEOLOGIA — EXPLORAÇÃO
+    ====================================================== */
+    #arqueologia [data-panel="exploracao"].ativo {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+    #arqueologia .arqueologia-layout {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+    #arqueologia .arqueologia-carousel {
+        min-height: 0;
+    }
+    #arqueologia .arqueologia-copy {
+        overflow: visible;
+    }
+    /* =====================================================
+       ARQUEOLOGIA EXPANDIDA
+       SÓ O TEXTO DA DIREITA CONTINUA.
+       O CARROSSEL CONSERVA A ALTURA ORIGINAL.
+    ====================================================== */
+    #arqueologia.expandido {
+        height: auto;
+        min-height: calc(100vh - var(--header-height));
+        max-height: none;
+        overflow: visible;
+    }
+    #arqueologia.expandido
+    [data-panel="exploracao"].ativo {
+        overflow: visible;
+    }
+    #arqueologia.expandido
+    .arqueologia-layout {
+        height: auto;
+        align-items: start;
+    }
+    #arqueologia.expandido
+    .arqueologia-carousel {
+        align-self: start;
+    }
+    #natureza .tab-content.ativo {
+        min-height: 0;
+    }
+    #natureza .conteudo-duplo {
+        min-height: 0;
+    }
+    #natureza .imagem-grande {
+        height: 100%;
+        min-height: 0;
+    }
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    width: 100%;
+    border: 0;
+    background: var(--bg);
+}
+
+.footer-inner {
+    width: min(var(--max-width), 90%);
+    min-height: 0;
+    margin: 0 auto;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--text-soft);
+    font-size: 0.72rem;
+    line-height: 1.2;
+}
+
+.footer-inner p {
+    margin: 0;
+}
+
+.footer-inner a {
+    color: var(--text-soft);
+    text-decoration: none;
+}
+
+.footer-inner a:hover {
+    color: var(--text);
+}
+
+/* =========================================================
+   RESPONSIVO GLOBAL — TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+    .topografia-bg {
+        background-size: 145% auto;
+    }
+
+.lugar-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+.hidraulica-layout {
+        grid-template-columns:
+            1fr;
+        gap:
+            35px;
+    }
+    .hidraulica-visual {
+        height:
+            610px;
+        min-height:
+            610px;
+    }
+
+.processamento-layout {
+        grid-template-columns:
+            1fr;
+        gap:
+            35px;
+    }
+    .processamento-visual {
+        height:
+            540px;
+        min-height:
+            540px;
+    }
+
+.flora-carousel
+    .descobrir-carousel-viewport {
+        height: 500px;
+        min-height: 500px;
+    }
+
+.natureza-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+    .natureza-carousel
+    .descobrir-carousel-viewport {
+        height: 500px;
+        min-height: 500px;
+    }
+
+.fauna-carousel
+    .descobrir-carousel-viewport {
+        height: 500px;
+        min-height: 500px;
+    }
+
+.explorar-info {
+        margin-top:
+            20px;
+    }
+    .explorar-grupo-toggle,
+    .accordion-button {
+        min-height:
+            52px;
+        padding:
+            0 2px;
+    }
+    .explorar-grupo-conteudo {
+        padding-bottom:
+            18px;
+    }
+    .explorar-item {
+        padding:
+            14px 0;
+    }
+    .explorar-item h4 {
+        font-size:
+            1rem;
+    }
+    .explorar-item p {
+        font-size:
+            0.85rem;
+        line-height:
+            1.5;
+    }
+    .explorar-dados span {
+        font-size:
+            0.68rem;
+    }
+    .explorar-dados strong {
+        font-size:
+            0.76rem;
+    }
+
+:root {
+        --header-height: 72px;
+    }
+
+    .header {
+        height: var(--header-height);
+        min-height: var(--header-height);
+    }
+
+    .header-inner {
+        position: relative;
+
+        width: 90%;
+        height: var(--header-height);
+        min-height: var(--header-height);
+
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+        height: auto;
+
+        display: none;
+
+        padding-bottom: 15px;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 5px;
+
+        background: var(--bg);
+    }
+
+    .nav.aberto {
+        display: flex;
+    }
+
+    .nav-link,
+    .nav-link.ativo {
+        width: 100%;
+        height: auto;
+        min-height: 46px;
+
+        border: 0;
+        border-radius: 0;
+        
+        background: transparent;
+    }
+
+    .nav-link:hover {
+        background: transparent;
+        transform: none;
+    }
+
+    .button-primary,
+    .hero-secondary {
+        min-height: 38px;
+        padding: 0 12px;
+
+        font-size: 0.68rem;
+
+        border-radius: 8px;
+    }
+
+    .hero,
+    .section {
+        width: 90%;
+
+        height: auto;
+        min-height: auto;
+        max-height: none;
+
+        margin: 0 auto;
+        padding: 50px 0;
+
+        overflow: visible;
+    }
+
+    .hero {
+        min-height:
+            max(
+                55vw,
+                520px
+            );
+
+        padding:
+            40px
+            0;
+
+        align-items: center;
+        justify-content: flex-end;
+
+        overflow: hidden;
+    }
+
+
+    .hero-content {
+        width: min(620px, 78%);
+
+        margin-right: 28px;
+
+        padding:
+            28px
+            30px;
+    }
+
+
+    .hero h1 {
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .descobrir-layout,
+    .historia-layout,
+    .patrimonio-layout,
+    .arqueologia-layout,
+    .conteudo-duplo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .descobrir-carousel-viewport,
+    .historia-timeline,
+    .patrimonio-visual {
+        height: 500px;
+        min-height: 500px;
+    }
+
+    #explorar {
+        display: block;
+    }
+
+    #planear {
+        min-height: calc(100svh - var(--header-height));
+    }
+
+    .mapa-container {
+        height: 600px;
+        margin-bottom: 35px;
+    }
+
+    .planear-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   RESPONSIVO GLOBAL — MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+    .topografia-bg {
+        background-size: 185% auto;
+    }
+
+.content-title {
+        font-size: 1.5rem;
+    }
+
+    .lugar-copy p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+.hidraulica-visual {
+        height:
+            650px;
+        min-height:
+            650px;
+        padding:
+            22px 20px
+            22px 48px;
+    }
+    .hidraulica-copy p {
+        font-size:
+            0.95rem;
+        line-height:
+            1.6;
+    }
+    .hidraulica-estatisticas {
+        grid-template-columns:
+            1fr;
+    }
+    .hidraulica-estatisticas div
+    + div {
+        border-left:
+            0;
+        border-top:
+            1px solid
+            var(--line-soft);
+    }
+
+.processamento-visual {
+        height:
+            570px;
+        min-height:
+            570px;
+        padding:
+            22px 20px
+            22px 48px;
+    }
+    .processamento-copy p {
+        font-size:
+            0.95rem;
+        line-height:
+            1.6;
+    }
+    .processamento-sequencia {
+        align-items:
+            flex-start;
+        flex-direction:
+            column;
+    }
+    .processamento-sequencia strong {
+        text-align:
+            left;
+    }
+    .processamento-cadeia {
+        flex-direction:
+            column;
+        align-items:
+            stretch;
+        gap:
+            8px;
+    }
+    .processamento-cadeia span {
+        text-align:
+            center;
+        transform:
+            rotate(90deg);
+    }
+    .processamento-cadeia div {
+        padding:
+            4px 0;
+    }
+
+.flora-carousel
+    .descobrir-carousel-viewport {
+        height: 390px;
+        min-height: 390px;
+    }
+    .flora-especies {
+        grid-template-columns:
+            1fr;
+    }
+    .flora-especie:nth-child(even) {
+        border-left: 0;
+    }
+    .flora-especie + .flora-especie {
+        border-top:
+            1px solid
+            var(--line-soft);
+    }
+
+.natureza-carousel
+    .descobrir-carousel-viewport {
+        height: 390px;
+        min-height: 390px;
+    }
+    .natureza-copy p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+.fauna-carousel
+    .descobrir-carousel-viewport {
+        height: 390px;
+        min-height: 390px;
+    }
+    .fauna-grupos {
+        grid-template-columns:
+            1fr;
+    }
+    .fauna-grupo:nth-child(even) {
+        border-left: 0;
+    }
+    .fauna-grupo + .fauna-grupo {
+        border-top:
+            1px solid
+            var(--line-soft);
+    }
+
+.explorar-dados {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+    .explorar-dados span {
+        padding:
+            9px 8px;
+    }
+    .explorar-dados span:nth-child(3) {
+        border-left:
+            0;
+        border-top:
+            1px solid
+            var(--line-soft);
+    }
+    .explorar-dados span:nth-child(4) {
+        border-top:
+            1px solid
+            var(--line-soft);
+    }
+    .explorar-item-cabecalho {
+        align-items:
+            flex-start;
+    }
+    .explorar-item-cabecalho > span {
+        max-width:
+            130px;
+    }
+
+.accordion-content {
+        padding:
+            2px 15px
+            22px;
+    }
+    .planear-dados {
+        display:
+            block;
+    }
+    .planear-dado {
+        width:
+            100%;
+        padding:
+            10px 0;
+    }
+    .planear-dado + .planear-dado {
+        padding-left:
+            0;
+        border-left:
+            0;
+        border-top:
+            1px solid
+            var(--line-soft);
+    }
+    .planear-percurso {
+        grid-template-columns:
+            1fr;
+        gap:
+            4px;
+    }
+
+.label-desktop {
+    display: none;
+    }
+    .label-mobile {
+        display: inline;
+    }
+    .section-header h2 {
+        font-size: 2rem;
+        text-align: center;
+    }
+    .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    }
+    .descobrir-carousel-viewport {
+        height: 390px;
+        min-height: 390px;
+    }
+    .descobrir-carousel-dots {
+        bottom: 14px;
+    }
+    .historia-timeline {
+        height: 480px;
+        min-height: 480px;
+    }
+    .patrimonio-visual {
+        height: 560px;
+        min-height: 560px;
+        padding: 22px;
+    }
+    .patrimonio-processo {
+        font-size: 0.58rem;
+    }
+    .descobrir-copy p,
+    .historia-copy p,
+    .patrimonio-copy p,
+    .arqueologia-copy p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+    .hero {
+        min-height: 540px;
+
+        padding:
+            28px
+            0;
+
+        align-items: center;
+        justify-content: center;
+    }
+    .hero-content {
+        width: calc(100% - 28px);
+
+        margin: 0;
+
+        padding:
+            22px
+            20px;
+
+        gap: 14px;
+
+        background:
+            rgba(
+                247,
+                245,
+                241,
+                0.91
+            );
+    }
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+    .hero p {
+        font-size: 0.95rem;
+
+        line-height: 1.55;
+    }
+    .hero-carousel-dots {
+        bottom: 12px;
+
+        gap: 7px;
+    }
+    .hero-carousel-dots
+    .descobrir-carousel-dot {
+        width: 8px;
+        height: 8px;
+        min-width: 8px;
+    }
+    .mapa-container {
+        height: 520px;
+    }
+
+/* =========================================================
+   MENUS DE NAVEGAÇÃO — MOBILE
+========================================================= */
+    .tab-content {
+    border-top: 0;
+    }
+    .tab-menu,
+    .mapa-controles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        width: 100%;
+        gap: 0;
+        margin: 0;
+        padding-top: 8px;
+        overflow: visible;
+    }
+    .tab-button,
+    .filtro-mapa {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: 40px;
+        min-height: 40px;
+        padding: 0 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        color: var(--text-accent);
+        font-size: 0.72rem;
+        font-weight: 500;
+        white-space: nowrap;
+        transform: none;
+        
+    }
+    /* OPÇÃO ATIVA */
+    .tab-button.ativo,
+    .filtro-mapa.ativo {
+        height: 40px;
+        min-height: 40px;
+        background: transparent;
+        color: var(--text-accent);
+        font-weight: 700;
+        transform: none;
+    }
+    /* SEM MOVIMENTO NO MOBILE */
+    .tab-button:not(.ativo):hover,
+    .filtro-mapa:not(.ativo):hover {
+        background: transparent;
+        transform: none;
+    }
+    /* =========================================================
+    NAVEGAÇÃO PRINCIPAL — MOBILE
+    ========================================================= */
+    .nav {
+        align-items: center;
+        gap: 2px;
+        padding-top: 10px;
+        padding-bottom: 16px;
+    }
+    .nav-link,
+    .nav-link.ativo {
+        position: relative;
+        width: max-content;
+        min-width: 0;
+        height: 44px;
+        min-height: 44px;
+        padding: 0;
+        justify-content: center;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--text-soft);
+        font-size: 0.82rem;
+        font-weight: 500;
+        transform: none;
+    }
+    /* LINK ATIVO */
+    .nav-link.ativo {
+        color: var(--text);
+        font-weight: 700;
+        border-bottom: 0;
+    }
+    /* SEM EFEITO DE SOLAPA NO MOBILE */
+    .nav-link:hover {
+        background: transparent;
+        transform: none;
+    }
+}
+
+/* =========================================================
+   CORREÇÃO — PLANEAR A VISITA
+   PERMITIR CRESCIMENTO DO CONTEÚDO NO DESKTOP
+========================================================= */
+
+@media (min-width: 901px) {
+    #planear.section {
+        height: auto !important;
+        min-height:
+            calc(
+                100vh -
+                var(--header-height)
+            );
+        max-height: none !important;
+        overflow: visible !important;
+    }
+    #explorar .subsection-header {
+    margin-top: 63px;
+    }
+}
+
+/* =========================================================
+   DESKTOP — SOLAPAS + VISUAL STICKY EN "MOSTRAR MAIS"
+========================================================= */
+
+@media (min-width: 901px) {
+
+    /* =====================================================
+       MENU DE SOLAPAS
+       FICA FIXO ABAIXO DO HEADER
+    ====================================================== */
+
+    #descobrir.expandido .tab-menu,
+    #arqueologia.expandido .tab-menu,
+    #natureza.expandido .tab-menu {
+        position: sticky;
+        top: var(--header-height);
+        z-index: 20;
+
+        background: var(--bg);
+    }
+
+
+    /* =====================================================
+       VISUAL ESQUERDO
+       FICA FIXO ABAIXO DAS SOLAPAS
+    ====================================================== */
+
+    /* DESCOBRIR */
+
+    #descobrir.expandido .descobrir-carousel,
+    #descobrir.expandido .historia-timeline,
+    #descobrir.expandido .patrimonio-visual,
+
+    /* ARQUEOLOGIA */
+
+    #arqueologia.expandido .arqueologia-carousel,
+    #arqueologia.expandido .hidraulica-visual,
+    #arqueologia.expandido .processamento-visual,
+
+    /* NATUREZA */
+
+    #natureza.expandido .natureza-carousel,
+    #natureza.expandido .flora-carousel,
+    #natureza.expandido .fauna-carousel {
+
+        position: sticky;
+
+        top:
+            calc(
+                var(--header-height) +
+                58px
+            );
+
+        align-self: start;
+    }
+}
